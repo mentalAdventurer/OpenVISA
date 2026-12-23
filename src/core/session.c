@@ -541,6 +541,16 @@ ViStatus _VI_FUNC viDiscardEvents(ViSession vi, ViEventType eventType, ViUInt16 
 ViStatus _VI_FUNC viWaitOnEvent(ViSession vi, ViEventType inEventType, ViUInt32 timeout, ViEventType *outEventType, ViEvent *outContext) {
     return VI_ERROR_TMO;
 }
+ViStatus _VI_FUNC viInstallHandler(
+    ViSession vi, ViEventType eventType,
+    ViHndlr handler, ViAddr userHandle) {
+    return VI_SUCCESS;
+}
+ViStatus _VI_FUNC viUninstallHandler(
+    ViSession vi, ViEventType eventType,
+    ViHndlr handler, ViAddr userHandle) {
+    return VI_SUCCESS;
+}
 ViStatus _VI_FUNC viLock(ViSession vi, ViAccessMode lockType, ViUInt32 timeout, ViKeyId requestedKey, ViChar accessKey[]) {
     return VI_SUCCESS; /* stub - no locking yet */
 }
