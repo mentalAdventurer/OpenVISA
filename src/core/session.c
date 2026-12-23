@@ -469,6 +469,27 @@ ViStatus _VI_FUNC viParseRsrc(
     return VI_SUCCESS;
 }
 
+ViStatus _VI_FUNC viParseRsrcEx(
+    ViSession sesn, ViRsrc rsrcName,
+    ViUInt16 *intfType, ViUInt16 *intfNum,
+    ViChar rsrcClass[], ViChar expandedUnaliasedName[],
+    ViChar aliasIfExists[])
+{
+    OvResource rsrc;
+    ViStatus st = ov_parse_rsrc(rsrcName, &rsrc);
+    if (st != VI_SUCCESS) return st;
+    if (intfType) *intfType = (ViUInt16)rsrc.intfType;
+    if (intfNum) *intfNum = rsrc.intfNum;
+    if (rsrcClass) {
+        if(rsrc.isSocket) strcpy(rsrcClass, "SOCKET");
+        else strcpy(rsrcClass, "INSTR");
+    }
+    if(expandedUnaliasedName) strcpy(expandedUnaliasedName, rsrc.raw);
+    if(aliasIfExists) strcpy(aliasIfExists, "");
+
+    return VI_SUCCESS;
+}
+
 /* viFindRsrc and viFindNext are implemented in core/discovery.c */
 
 /* Formatted I/O - basic implementation */
