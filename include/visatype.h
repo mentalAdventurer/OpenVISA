@@ -179,6 +179,7 @@ typedef ViUInt16    ViJobId;
 #define VI_ATTR_SEND_END_EN          (0x3FFF0016L)
 #define VI_ATTR_TERMCHAR             (0x3FFF0018L)
 #define VI_ATTR_TMO_VALUE            (0x3FFF001AL)
+#define VI_ATTR_IO_PROT              (0x3FFF001CL)
 #define VI_ATTR_INTF_TYPE            (0x3FFF0171L)
 #define VI_ATTR_INTF_NUM             (0x3FFF0176L)
 #define VI_ATTR_TCPIP_ADDR           (0xBFFF0195L)
@@ -192,6 +193,13 @@ typedef ViUInt16    ViJobId;
 #define VI_ATTR_TERMCHAR_EN          (0x3FFF0038L)
 #define VI_ATTR_RSRC_MANF_NAME       (0xBFFF0172L)
 #define VI_ATTR_RSRC_MANF_ID         (0x3FFF0175L)
+
+/* I/O protocol values for VI_ATTR_IO_PROT */
+#define VI_PROT_NORMAL               (1)
+#define VI_PROT_FDC                  (2)
+#define VI_PROT_HS488                (3)
+#define VI_PROT_4882_STRS            (4)
+#define VI_PROT_USBTMC_VENDOR        (5)
 
 /* Interface types */
 #define VI_INTF_GPIB                 (1)

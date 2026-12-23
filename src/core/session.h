@@ -61,6 +61,7 @@ typedef struct {
     OvTransport *transport;
     /* Attributes */
     ViUInt32    timeout;            /* VI_ATTR_TMO_VALUE */
+    ViUInt16    ioProtocol;         /* VI_ATTR_IO_PROT */
     ViChar      termChar;           /* VI_ATTR_TERMCHAR */
     bool        termCharEn;         /* VI_ATTR_TERMCHAR_EN */
     bool        sendEndEn;          /* VI_ATTR_SEND_END_EN */

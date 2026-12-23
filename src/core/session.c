@@ -3,6 +3,7 @@
  */
 
 #include "session.h"
+#include "visatype.h"
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -24,6 +25,7 @@ OvSession* ov_session_alloc(void) {
             s->sessions[i].active = true;
             s->sessions[i].handle = s->nextHandle++;
             s->sessions[i].timeout = 2000;          /* 2s default */
+            s->sessions[i].ioProtocol = VI_PROT_NORMAL;
             s->sessions[i].termChar = '\n';
             s->sessions[i].termCharEn = false;
             s->sessions[i].sendEndEn = true;
@@ -376,6 +378,9 @@ ViStatus _VI_FUNC viGetAttribute(
         case VI_ATTR_TMO_VALUE:
             *(ViUInt32*)attrState = sess->timeout;
             return VI_SUCCESS;
+        case VI_ATTR_IO_PROT:
+            *(ViUInt16*)attrState = sess->ioProtocol;
+            return VI_SUCCESS;
         case VI_ATTR_TERMCHAR:
             *(ViUInt8*)attrState = sess->termChar;
             return VI_SUCCESS;
@@ -424,6 +429,17 @@ ViStatus _VI_FUNC viSetAttribute(
         case VI_ATTR_SEND_END_EN:
             sess->sendEndEn = (attrState != 0);
             return VI_SUCCESS;
+        case VI_ATTR_IO_PROT:
+            switch(attrState){
+                case VI_PROT_NORMAL:
+                    sess->ioProtocol = attrState;
+                    return VI_SUCCESS;
+                case VI_PROT_4882_STRS:
+                    sess->ioProtocol = attrState;
+                    return VI_SUCCESS;
+                default:
+                    return VI_ERROR_NSUP_ATTR_STATE;
+            }
         default:
             return VI_ERROR_NSUP_ATTR;
     }
